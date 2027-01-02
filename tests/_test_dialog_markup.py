@@ -3,10 +3,10 @@
 import os
 import tempfile
 from types import SimpleNamespace
-from unittest import TestCase
+from unittest import TestCase, skipUnless
 from unittest.mock import MagicMock, patch
 
-from gi.repository import Gtk, Pango
+from gi.repository import Gdk, Gtk, Pango
 
 from lutris.database.categories import Category
 from lutris.game_actions import SingleGameActions
@@ -27,6 +27,7 @@ class TestDialogMarkup(TestCase):
         _success, _attributes, shown, _accelerator = Pango.parse_markup(markup, -1, "\0")
         self.assertIn(text, shown)
 
+    @skipUnless(Gdk.Display.get_default(), "needs a display")
     def test_cloud_sync_conflict(self):
         with patch.object(CloudSyncConflictDialog, "run", return_value=Gtk.ResponseType.CANCEL):
             with patch.object(CloudSyncConflictDialog, "destroy"):
