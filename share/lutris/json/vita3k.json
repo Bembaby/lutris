@@ -10,7 +10,6 @@
     "game_options": [
         {
             "option": "title_id",
-            "required": true,
             "type": "string",
             "label": "Title ID of Installed Application",
             "argument": "-r",

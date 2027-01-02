@@ -1,9 +1,11 @@
+import shlex
 from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import MagicMock, patch
 
 from lutris.config import LutrisConfig
 from lutris.gui.config.game_common import GameDialogCommon
+from lutris.runners.linux import linux
 from lutris.runners.runner import Runner
 from lutris.util.test_config import setup_test_environment
 
@@ -179,7 +181,6 @@ class TestGameDialogValidation(TestCase):
             ("dosbox", "main_file", "/dos/game.exe"),
             ("easyrpg", "project_path", "/rpg/game"),
             ("ppsspp", "main_file", "/psp/game.iso"),
-            ("vita3k", "title_id", "PCSG00042"),
         ]:
             with self.subTest(runner=runner_name):
                 dialog = _make_dialog_stub(runner_name, game_config={}, game=game)
@@ -194,12 +195,53 @@ class TestGameDialogValidation(TestCase):
 
     def test_runners_without_required_game_options_are_not_blocked(self):
         game = SimpleNamespace(is_installed=True, formatted_playtime="")
-        for runner_name in ("cemu", "fsuae", "mame", "scummvm", "zdoom"):
+        for runner_name in ("cemu", "fsuae", "mame", "scummvm", "vita3k", "zdoom"):
             with self.subTest(runner=runner_name):
                 dialog = _make_dialog_stub(runner_name, game_config={}, game=game)
                 valid, error_dialog, _ = self._validate(dialog)
                 self.assertTrue(valid)
                 error_dialog.assert_not_called()
+
+    def test_vita3k_legacy_main_file_is_accepted(self):
+        game = SimpleNamespace(is_installed=True, formatted_playtime="")
+        for game_config in ({"main_file": "PCSG00042"}, {"main_file": "PCSG00042", "title_id": ""}):
+            with self.subTest(game_config=game_config):
+                dialog = _make_dialog_stub("vita3k", game_config=game_config, game=game)
+                valid, error_dialog, display_error = self._validate(dialog)
+                self.assertTrue(valid)
+                error_dialog.assert_not_called()
+                display_error.assert_not_called()
+
+    def test_required_system_option_checks_system_config(self):
+        dialog = _make_dialog_stub("linux", game_config={"exe": "/usr/bin/true", "prefix_command": "env"})
+        override = [{"option": "prefix_command", "required": True}]
+        with patch.object(linux, "system_options_override", override):
+            valid, error_dialog, _ = self._validate(dialog)
+            self.assertFalse(valid)
+            error_dialog.assert_called_once()
+            self.assertEqual(
+                error_dialog.call_args.args[0], "The following required fields are missing: Command prefix"
+            )
+
+            dialog.lutris_config.system_config["prefix_command"] = "env"
+            valid, error_dialog, _ = self._validate(dialog)
+            self.assertTrue(valid)
+            error_dialog.assert_not_called()
+
+    def test_system_option_validator_checks_system_config(self):
+        dialog = _make_dialog_stub("linux", game_config={"exe": "/usr/bin/true"})
+        override = [{"option": "prefix_command", "validator": shlex.split}]
+        with patch.object(linux, "system_options_override", override):
+            dialog.lutris_config.system_config["prefix_command"] = '"unclosed'
+            valid, error_dialog, _ = self._validate(dialog)
+            self.assertFalse(valid)
+            error_dialog.assert_called_once()
+            self.assertEqual(error_dialog.call_args.args[0], "The following fields have invalid values: Command prefix")
+
+            dialog.lutris_config.system_config["prefix_command"] = "env"
+            valid, error_dialog, _ = self._validate(dialog)
+            self.assertTrue(valid)
+            error_dialog.assert_not_called()
 
     def test_cemu_with_compressed_rom_only_is_accepted(self):
         game = SimpleNamespace(is_installed=True, formatted_playtime="")
@@ -222,10 +264,13 @@ class TestGameDialogValidation(TestCase):
             self.assertIn("Conditional Required", error_dialog_cond.call_args.args[0])
 
     def test_missing_runner_and_missing_name_still_rejected(self):
-        dialog_no_runner = _make_dialog_stub(None, game_config={})
-        valid, error_dialog, _ = self._validate(dialog_no_runner)
-        self.assertFalse(valid)
-        error_dialog.assert_called_once()
+        for runner_name in (None, ""):
+            with self.subTest(runner_name=runner_name):
+                dialog_no_runner = _make_dialog_stub(runner_name, game_config={})
+                valid, error_dialog, _ = self._validate(dialog_no_runner)
+                self.assertFalse(valid)
+                error_dialog.assert_called_once()
+                self.assertEqual(error_dialog.call_args.args[0], "Runner not provided")
 
         dialog_no_name = _make_dialog_stub("wine", game_config={"exe": "/games/test.exe"}, game_name="")
         valid_name, error_dialog_name, _ = self._validate(dialog_no_name)

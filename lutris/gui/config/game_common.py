@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any
 
 from gi.repository import Gtk
 
-from lutris import settings
+from lutris import settings, sysoptions
 from lutris.config import LutrisConfig, find_option, is_option_required, make_game_config_id, rename_config
 from lutris.game import Game
 from lutris.gui.config import DIALOG_HEIGHT, DIALOG_WIDTH
@@ -431,6 +431,7 @@ class GameDialogCommon(SavableModelessDialog, DialogInstallUIDelegate):
         for config_values, options in [
             (self.lutris_config.game_config, runner_instance.game_options),
             (self.lutris_config.runner_config, runner_instance.runner_options),
+            (self.lutris_config.system_config, sysoptions.with_runner_overrides(self.runner_name)),
         ]:
             for option in options:
                 option_key = option.get("option")
