@@ -33,7 +33,13 @@ if typing.TYPE_CHECKING:
 ### GOG Api limits requests to 50 comma-separated ids: https://gogapidocs.readthedocs.io/en/latest/galaxy.html#get--products
 MAX_PRODUCT_IDS_PER_REQUEST = 50
 
-# GOG's own codes for the language of some installers and patches, where they differ from the locale's
+# GOG labels some installers and patches with its own language codes rather than ISO 639-1
+# ones; most look like country codes, and 'bl' matches neither. Seen in api.gog.com data:
+# Kerbal Space Program has 'jp', 'cn' and 'br'; Sherlock Holmes: Secret of the Silver Earring
+# has 'bl' and 'cz'; Dreamfall: The Longest Journey has 'no', which is valid ISO, but
+# Norwegian locales are usually nb_NO. Keys are a full locale or its first two letters; the
+# full locale is checked first, so only these regions map to 'br' and 'cn'. 'zh' alone can be
+# Traditional Chinese (as in X4: Foundations), so zh_TW keeps 'zh'.
 GOG_INSTALLER_LANGUAGES = {
     "bg": "bl",
     "cs": "cz",
@@ -524,7 +530,10 @@ class GOGService(OnlineService):
         return patch_versions
 
     def determine_language_installer(self, gog_installers: list[dict], default_language: str = "en") -> str:
-        """Return locale language string if available in gog_installers"""
+        """Return the language code of the installers that best match the user's locale.
+
+        GOG's own code for the locale is tried first, then the plain two-letter code (so pt_BR
+        still gets 'pt' when a game has no 'br' build), then default_language."""
         user_locale = i18n.get_user_locale() or ""
         language = user_locale[:2]
         gog_language = GOG_INSTALLER_LANGUAGES.get(user_locale) or GOG_INSTALLER_LANGUAGES.get(language, language)
