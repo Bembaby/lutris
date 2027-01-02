@@ -167,6 +167,30 @@ def gtk_safe_urls(text: str) -> str:
     return "".join(parts)
 
 
+# A tag, whose attributes may contain a quoted ">", an entity, or any other single character.
+MARKUP_TOKEN = re.compile(r"""<(?P<end>/?)(?P<tag>\w+)(?:"[^"]*"|'[^']*'|[^"'<>])*>|&#?\w+;|.""", re.DOTALL)
+
+
+def truncate_markup(markup: str, limit: int) -> str:
+    """Limits Pango markup to a number of visible characters. Tags and entities are
+    never cut in half, and tags left open are closed, so the result is still valid markup."""
+    open_tags: list[str] = []
+    length = 0
+    for token in MARKUP_TOKEN.finditer(markup):
+        tag = token["tag"]
+        if not tag:
+            if length == limit:
+                end_tags = "".join(f"</{open_tag}>" for open_tag in reversed(open_tags))
+                return markup[: token.start()] + "…" + end_tags
+            length += 1
+        elif not token["end"]:
+            open_tags.append(tag)
+        elif open_tags:
+            open_tags.pop()
+
+    return markup
+
+
 # The link tags that Gtk.Label understands, with the only attributes it allows.
 GTK_LINK_TAG = re.compile(r"""<a(?:\s+(?:href|title|class)\s*=\s*(?:"[^"]*"|'[^']*'))+\s*/?>|</a\s*>""")
 

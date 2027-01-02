@@ -13,6 +13,7 @@ from lutris.game_actions import SingleGameActions
 from lutris.gui.config.edit_category_games import EditCategoryGamesDialog
 from lutris.gui.config.edit_saved_search import EditSavedSearchDialog
 from lutris.gui.config.storage_box import StorageBox
+from lutris.gui.dialogs import ErrorDialog, WarningDialog
 from lutris.gui.dialogs.cloud_sync import CloudSyncConflictDialog
 from lutris.gui.dialogs.cloud_sync_progress import CloudSyncProgressAdapter
 from lutris.gui.dialogs.issue import IssueReportWindow
@@ -36,6 +37,23 @@ class TestDialogMarkup(TestCase):
         labels = [w.get_text() for w in get_widget_children(dialog.get_content_area(), Gtk.Label)]
         self.assertIn(NAME, labels[0])
         self.assertIn("Saves & Settings", labels[1])
+
+    @skipUnless(Gdk.Display.get_default(), "needs a display")
+    def test_long_messages(self):
+        def get_labels(dialog_class, *args):
+            with patch.object(dialog_class, "run", return_value=Gtk.ResponseType.CANCEL):
+                with patch.object(dialog_class, "destroy"):
+                    dialog = dialog_class(*args)
+            self.addCleanup(dialog.destroy)
+            return [w.get_text() for w in get_widget_children(dialog.get_message_area(), Gtk.Label)]
+
+        for length in range(250, 257):
+            with self.subTest(length=length):
+                self.assertEqual(get_labels(ErrorDialog, "x" * length + NAME), [("x" * length + NAME)[:256] + "…"])
+
+        # The warning ends with the question that its buttons answer
+        question = "x" * 300 + "\n\nDo you want to change the game location anyway?"
+        self.assertEqual(get_labels(WarningDialog, "Warning", question), ["Warning", question])
 
     def test_cloud_sync_progress(self):
         adapter = CloudSyncProgressAdapter(SimpleNamespace(name=NAME), MagicMock(), "pre-launch")

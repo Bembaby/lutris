@@ -17,7 +17,7 @@ from lutris.gui.widgets.utils import get_widget_window
 from lutris.util import datapath
 from lutris.util.jobs import schedule_at_idle
 from lutris.util.log import get_log_contents, logger
-from lutris.util.strings import gtk_safe
+from lutris.util.strings import gtk_safe, truncate_markup
 
 if TYPE_CHECKING:
     from lutris.config import LaunchConfigDict
@@ -451,7 +451,7 @@ class MessageBox(ModalDialog):
 
 def _truncate(markup: str, limit: int = 256) -> str:
     """Limit the length of a markup string to avoid display issues."""
-    return markup[:limit] if markup else markup
+    return truncate_markup(markup, limit) if markup else markup
 
 
 class NoticeDialog(MessageBox):
@@ -478,7 +478,7 @@ class WarningDialog(MessageBox):
         super().__init__(
             "warning",
             _truncate(message_markup),
-            secondary_markup=_truncate(secondary) if secondary else None,
+            secondary_markup=_truncate(secondary, limit=4096) if secondary else None,
             parent=parent,
         )
         self.add_button(_("_Cancel"), Gtk.ResponseType.CANCEL)

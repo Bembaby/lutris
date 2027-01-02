@@ -6,6 +6,8 @@ from collections import OrderedDict
 from unittest import TestCase
 from unittest.mock import patch
 
+from gi.repository import Pango
+
 from lutris.util import fileio, strings, system
 from lutris.util.steam import vdfutils
 from lutris.util.wine import wine
@@ -121,6 +123,31 @@ class TestStringUtils(TestCase):
         ):
             with self.subTest(name=name):
                 self.assertEqual(strings.slugify(name), slug)
+
+    def test_truncate_markup(self):
+        self.assertEqual(strings.truncate_markup("", 3), "")
+        self.assertEqual(strings.truncate_markup("abc", 3), "abc")
+        self.assertEqual(strings.truncate_markup("abcd", 3), "abc…")
+        self.assertEqual(strings.truncate_markup("a&amp;&#39;", 3), "a&amp;&#39;")
+        self.assertEqual(strings.truncate_markup("a&amp;&#39;&lt;", 3), "a&amp;&#39;…")
+        self.assertEqual(strings.truncate_markup("<b>abc</b>", 3), "<b>abc</b>")
+        self.assertEqual(strings.truncate_markup("<b>a<i>bc</i>d</b>", 2), "<b>a<i>b…</i></b>")
+        self.assertEqual(
+            strings.truncate_markup('<a href="x" title="a > b">abcd</a>', 2), '<a href="x" title="a > b">ab…</a>'
+        )
+
+    def test_truncate_markup_is_valid_at_any_length(self):
+        text = 'Tom\'s "Best" & <More>'
+        markup = (
+            f"<b>{strings.gtk_safe(text)}</b>\n<a href='https://lutris.net?a=1&amp;b=2'>{strings.gtk_safe(text)}</a>"
+        )
+        visible = f"{text}\n{text}"
+        for limit in range(len(visible) + 1):
+            with self.subTest(limit=limit):
+                truncated = strings.truncate_markup(markup, limit)
+                self.assertTrue(strings.is_valid_pango_markup(truncated))
+                shown = Pango.parse_markup(strings.GTK_LINK_TAG.sub("", truncated), -1, "\0")[2]
+                self.assertEqual(shown, visible if limit == len(visible) else visible[:limit] + "…")
 
     def test_gtk_safe_urls(self):
         self.assertEqual(strings.gtk_safe_urls("foo bar"), "foo bar")
