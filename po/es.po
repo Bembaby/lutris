@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: lutris\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-29 15:12+0100\n"
-"PO-Revision-Date: 2026-12-29 16:36+0100\n"
+"PO-Revision-Date: 2027-01-02 14:11+0100\n"
 "Last-Translator: Miguel Barrio Orsikowsky <megamik79@protonmail.com>\n"
 "Language-Team: Spanish <es@li.org>\n"
 "Language: es\n"
@@ -613,7 +613,7 @@ msgid ""
 "Torturous and sadistic options for multi-GPUs that were half broken and "
 "understood by no one have been replaced by a simple GPU selector."
 msgstr ""
-"Las opciones tortuosas y sádicas para GPU múltiples que estaban medio rotas "
+"Las opciones tortuosas y sádicas para múltiples GPU que estaban medio rotas "
 "y nadie entendía se han sustituido por un simple selector de GPU."
 
 #: share/metainfo/net.lutris.Lutris.metainfo.xml:165
@@ -1030,7 +1030,7 @@ msgid ""
 "\">Download %s here!</a>"
 msgstr ""
 "Ya no hay soporte para Lutris %s. <a href=\"https://lutris.net/downloads/"
-"\">Descargue la %s aquí</a>"
+"\">Descargue la versión %s aquí</a>"
 
 #: share/lutris/ui/lutris-window.ui:164
 msgid ""
@@ -1059,8 +1059,8 @@ msgstr ""
 "<b>source:</b><i>steam</i>\t\t\tSolamente juegos de Steam\n"
 "<b>runner:</b><i>wine</i>\t\t\tSolamente juegos de Wine\n"
 "<b>platform:</b><i>windows</i>\tSolamente juegos para Windows\n"
-"<b>playtime:</b><i>&gt;2 hours</i>\tSolamente juegos jugados 2 horas como "
-"mínimo.\n"
+"<b>playtime:</b><i>&gt;2 hours</i>\tSolamente juegos jugados durante más de "
+"2 horas.\n"
 "<b>lastplayed:</b><i>&lt;2 days</i>\tSolamente juegos jugados hace menos de "
 "2 días.\n"
 "<b>directory:</b><i>game/dir</i>\tSolamente juegos en esta ruta."
@@ -3357,7 +3357,7 @@ msgstr "Instalar guion para {}"
 
 #: lutris/gui/dialogs/__init__.py:921
 msgid "Humble Bundle Cookie Authentication"
-msgstr "Cookie de Autenticación de Humble Bundle"
+msgstr "Autenticación de Humble Bundle mediante cookies"
 
 #: lutris/gui/dialogs/__init__.py:933
 msgid ""
@@ -3382,7 +3382,7 @@ msgstr ""
 "- Instale la siguiente extensión: <a href='https://addons.mozilla.org/en-US/"
 "firefox/addon/export-cookies-txt/'>https://addons.mozilla.org/en-US/firefox/"
 "addon/export-cookies-txt/</a>\n"
-"- Abra una pestaña hacia humblebundle.com y asegúrese de que ha iniciado "
+"- Abra una pestaña en humblebundle.com y asegúrese de que ha iniciado "
 "sesión.\n"
 "- Haga clic en el icono de cookie en la esquina superior derecha, al lado "
 "del menú de configuración\n"
@@ -3634,7 +3634,7 @@ msgstr ""
 
 #: lutris/gui/dialogs/uninstall_dialog.py:361
 msgid "Permanently delete files?"
-msgstr "¿Eliminar los archivos permanentemente?"
+msgstr "¿Eliminar permanentemente los archivos?"
 
 #: lutris/gui/dialogs/uninstall_dialog.py:371
 msgid ""
@@ -3966,7 +3966,7 @@ msgid ""
 "anyway?"
 msgstr ""
 "Esta versión de Lutris ya no tiene soporte en Github ni Discord y puede que "
-"no opere debidamente con Lutris.net. ¿Quiere usarla de todas formas?"
+"no funcione correctamente con Lutris.net. ¿Quiere usarla de todas formas?"
 
 #: lutris/gui/lutriswindow.py:1309
 msgid ""
@@ -4537,13 +4537,15 @@ msgid ""
 "Failed to migrate old platform key to new 'platform' key for config '%s' "
 "using runner '%s' : %s"
 msgstr ""
-"Fallo al migrar la antigua clave de plataforma a la nueva para la "
-"configuración '%s' usando el ejecutor '%s': %s"
+"Fallo al migrar la antigua clave de plataforma a la nueva clave 'platform' "
+"para la configuración '%s' usando el ejecutor '%s': %s"
 
 #: lutris/migrations/migrate_multi_system_runners_to_use_platform_dict.py:60
 #, python-format
 msgid "Failed to migrate old platform key to new 'platform' key: %s"
-msgstr "Fallo al migrar la antigua clave de plataforma a la nueva: %s"
+msgstr ""
+"Fallo al migrar la antigua clave de plataforma a la nueva clave 'platform': "
+"%s"
 
 #: lutris/runners/atari800.py:18
 msgid "Desktop resolution"
@@ -4567,7 +4569,7 @@ msgid ""
 "The game data, commonly called a ROM image. \n"
 "Supported formats: ATR, XFD, DCM, ATR.GZ, XFD.GZ and PRO."
 msgstr ""
-"Los datos del juego, comúnmente llamados imagen de la ROM. \n"
+"Los datos del juego, que suelen denominarse imagen ROM. \n"
 "Formatos compatibles: ATR, XFD, DCM, ATR.GZ, XFD.GZ y PRO."
 
 #: lutris/runners/atari800.py:53
@@ -4678,7 +4680,7 @@ msgstr "Emulador de Nintendo 3DS"
 #: lutris/runners/ryujinx.py:26 lutris/runners/snes9x.py:31
 #: lutris/runners/yuzu.py:24
 msgid "The game data, commonly called a ROM image."
-msgstr "Los datos del juego, comúnmente llamados imagen ROM."
+msgstr "Los datos del juego, que suelen denominarse imagen ROM."
 
 #: lutris/runners/cemu.py:12
 msgid "Cemu"
@@ -5070,7 +5072,7 @@ msgstr ""
 "imágenes<b>rpg2k3-cmds</b>: soporte para todos los comandos de evento de RPG "
 "Maker 2003 en cualquier versión del motor\n"
 "\n"
-"Puede proporcionar varios parches o usar 'ninguno' para desactivar todos los "
+"Puede proporcionar varios parches o usar 'none' para desactivar todos los "
 "parches del motor."
 
 #: lutris/runners/easyrpg.py:92 lutris/runners/scummvm.py:275
@@ -5655,7 +5657,7 @@ msgstr "FS-UAE"
 
 #: lutris/runners/fsuae.py:93
 msgid "Amiga emulator"
-msgstr "Emulador Amiga"
+msgstr "Emulador de Amiga"
 
 #: lutris/runners/fsuae.py:98
 msgid "68000"
@@ -5809,7 +5811,7 @@ msgstr "Disquetes adicionales"
 
 #: lutris/runners/fsuae.py:194
 msgid "The additional floppy disk image(s)."
-msgstr "La(s) imagen(es) de disquete adicional(es)."
+msgstr "Imagen o imágenes adicionales de disquete."
 
 #: lutris/runners/fsuae.py:199
 msgid "CD-ROM image"
@@ -5956,7 +5958,7 @@ msgid ""
 "Turbo mode means that all floppy operations complete immediately. The "
 "default is 100 for most models."
 msgstr ""
-"Establece la velocidad de las unidades de disquete emuladas, en porcentaje. "
+"Establezca la velocidad de las unidades de disquete emuladas, en porcentaje. "
 "Por ejemplo, puede especificar 800 para obtener un aumento de velocidad de "
 "8x. Utilice 0 para especificar el modo turbo. El modo turbo significa que "
 "todas las operaciones de disquetes se completan inmediatamente. El valor "
@@ -5987,7 +5989,7 @@ msgid ""
 "Warn if running with a CPU governor other than performance. Set to true to "
 "disable the warning."
 msgstr ""
-"Avisa cuando se ejecuta con un gobernador de CPU que no es el de "
+"Avisar cuando se ejecuta con un gobernador de CPU que no es el de "
 "rendimiento. Marcar para desactivar la advertencia."
 
 #: lutris/runners/fsuae.py:362
@@ -6126,7 +6128,7 @@ msgid ""
 "Supported formats: ROM, BIN+CFG, INT, ITV \n"
 "The file extension must be lower-case."
 msgstr ""
-"Los datos del juego, comúnmente llamados imagen de la ROM. \n"
+"Los datos del juego, que suelen denominarse imagen ROM. \n"
 "Formatos compatibles: ROM, BIN+CFG, INT, ITV \n"
 "La extensión del archivo debe estar en minúsculas."
 
@@ -6635,7 +6637,7 @@ msgid ""
 "The game data, commonly called a ROM image. \n"
 "Mednafen supports GZIP and ZIP compressed ROMs."
 msgstr ""
-"Los datos del juego, comúnmente llamados imagen de la ROM. \n"
+"Los datos del juego, que suelen denominarse imagen ROM. \n"
 "Mednafen soporta ROM comprimidas con GZIP y ZIP."
 
 #: lutris/runners/mednafen.py:47
@@ -6719,12 +6721,12 @@ msgstr "El campo `%s` no puede estar vacío"
 #: lutris/runners/model_validator.py:156 lutris/runners/model_validator.py:185
 #, python-format
 msgid "Error `%s` not convertible to string: %s"
-msgstr "Error `%s` no convertible a cadena: %s"
+msgstr "El error `%s` no se puede convertir a cadena: %s"
 
 #: lutris/runners/model_validator.py:203
 #, python-format
 msgid "Error `%s` not convertible to bool: %s"
-msgstr "Error `%s` no convertible a booleano: %s"
+msgstr "El error `%s` no se puede convertir a booleano: %s"
 
 #: lutris/runners/model_validator.py:243
 #, python-format
@@ -6933,7 +6935,7 @@ msgid ""
 "The game data, commonly called a ROM image.\n"
 "Supported formats: SMS and GG files. ZIP compressed ROMs are supported."
 msgstr ""
-"Los datos del juego, comúnmente llamados imagen de la ROM.\n"
+"Los datos del juego, que suelen denominarse imagen ROM.\n"
 "Formatos compatibles: Archivos SMS y GG. Se admiten ROM comprimidas en ZIP."
 
 #: lutris/runners/pcsx2.py:12
@@ -7012,7 +7014,7 @@ msgstr "Reicast"
 
 #: lutris/runners/reicast.py:17
 msgid "Sega Dreamcast emulator"
-msgstr "Emulador Sega Dreamcast"
+msgstr "Emulador de Sega Dreamcast"
 
 #: lutris/runners/reicast.py:18
 msgid "Sega Dreamcast"
@@ -7175,7 +7177,7 @@ msgstr ""
 
 #: lutris/runners/scummvm.py:53
 msgid "Engine for point-and-click games."
-msgstr "Motor para juegos de apuntar y hacer clic."
+msgstr "Motor para juegos de aventura gráfica (point-and-click)."
 
 #: lutris/runners/scummvm.py:54 lutris/services/scummvm.py:29
 msgid "ScummVM"
@@ -7437,7 +7439,7 @@ msgid ""
 "Chooses which emulator is used by ScummVM when the AdLib emulator is chosen "
 "as the Preferred device."
 msgstr ""
-"Escoge qué emulador OPL usará ScummVM cuando se usa AdLib como dispositivo "
+"Escoge el emulador OPL que usará ScummVM cuando se usa AdLib como dispositivo "
 "preferido."
 
 #: lutris/runners/scummvm.py:370
@@ -7616,7 +7618,7 @@ msgstr "Controlador de sonido"
 
 #: lutris/runners/steam.py:104
 msgid "Runs Steam for Linux games"
-msgstr "Ejecuta Steam para los juegos de Linux"
+msgstr "Ejecuta juegos de Steam para Linux"
 
 #: lutris/runners/steam.py:116
 msgid ""
@@ -7751,7 +7753,7 @@ msgid ""
 "Supported formats: X64, D64, G64, P64, D67, D71, D81, D80, D82, D1M, D2M, "
 "D4M, T46, P00 and CRT."
 msgstr ""
-"Los datos del juego, comúnmente llamados archivo ROM.\n"
+"Los datos del juego, que suelen denominarse imagen ROM.\n"
 "Formatos compatibles: X64, D64, G64, P64, D67, D71, D81, D80, D82, D1M, D2M, "
 "D4M, T46, P00 y CRT."
 
@@ -7773,7 +7775,7 @@ msgstr "Activar la emulación de sonido de las unidades de disco"
 
 #: lutris/runners/vice.py:175
 msgid "No rom provided"
-msgstr "No se ha proporcionado una rom"
+msgstr "No se ha proporcionado una ROM"
 
 #: lutris/runners/vita3k.py:12 lutris/runners/vita3k.py:36
 msgid "The Vita App has no Title ID set"
@@ -8616,7 +8618,7 @@ msgstr "Emulador de Xbox"
 
 #: lutris/runners/xemu.py:20
 msgid "DVD image in iso format"
-msgstr "Imagen de DVD en formato iso"
+msgstr "Imagen de DVD en formato ISO"
 
 #: lutris/runners/xenia.py:16
 msgid "Xenia"
@@ -8672,7 +8674,7 @@ msgstr "Archivo WAD"
 
 #: lutris/runners/zdoom.py:23
 msgid "The game data, commonly called a WAD file."
-msgstr "Los datos del juego, comúnmente llamados archivo WAD."
+msgstr "Los datos del juego, que suelen denominarse archivo WAD."
 
 #: lutris/runners/zdoom.py:29
 msgid "Command line arguments used when launching the game."
@@ -8726,11 +8728,11 @@ msgstr "Soy demasiado joven para morir (1)"
 
 #: lutris/runners/zdoom.py:68
 msgid "Hey, Not Too Rough (2)"
-msgstr "Oiga, no demasiado fuerte (2)"
+msgstr "Oye, no tan duro (2)"
 
 #: lutris/runners/zdoom.py:69
 msgid "Hurt Me Plenty (3)"
-msgstr "Hágame mucho daño (3)"
+msgstr "Hazme mucho daño (3)"
 
 #: lutris/runners/zdoom.py:70
 msgid "Ultra-Violence (4)"
@@ -8746,7 +8748,7 @@ msgid ""
 "contain the wad directory list or launch will fail."
 msgstr ""
 "Se utiliza para cargar un archivo de configuración creado por el usuario. Si "
-"se especifica, el archivo debe contener la lista de directorios wad o "
+"se especifica, el archivo debe contener la lista de directorios WAD o "
 "fallará el arranque."
 
 #: lutris/runtime.py:130
@@ -8846,8 +8848,8 @@ msgstr "No se encuentran cookies de DLsite. Inicie sesión de nuevo."
 #: lutris/services/dlsite.py:218
 msgid "Could not resolve download link. Ensure you own this game."
 msgstr ""
-"No se puede acceder desde el enlace de descarga. Asegúrese de que es "
-"propietario de este juego."
+"No se ha podido resolver el enlace de descarga. Asegúrese de que posee este "
+"juego."
 
 #: lutris/services/ea_app.py:222
 msgid "EA App"
@@ -9430,11 +9432,11 @@ msgstr ""
 
 #: lutris/sysoptions.py:405
 msgid "Restrict number of cores used"
-msgstr "Restringir el número de núcleos utilizado"
+msgstr "Restringir el número de núcleos utilizados"
 
 #: lutris/sysoptions.py:407
 msgid "Restrict the game to a maximum number of CPU cores."
-msgstr "Restringe el máximo número de núcleos de CPU que puede usar el juego."
+msgstr "Restringe el juego a un máximo de núcleos de CPU."
 
 #: lutris/sysoptions.py:413
 msgid "Restrict number of cores to"
@@ -9446,7 +9448,7 @@ msgid ""
 "is turned on."
 msgstr ""
 "El máximo número de núcleos de CPU que se usarán si está activado "
-"'Restringir el número de núcleos utilizado'."
+"'Restringir el número de núcleos utilizados'."
 
 #: lutris/sysoptions.py:424
 msgid "Enable Feral GameMode"
@@ -9811,7 +9813,7 @@ msgid ""
 "Preferences dialog to install it."
 msgstr ""
 "No está instalado el componente del entorno de ejecución '%s'; vaya a la "
-"pestaña Actualizaciones del diálogo Preferencias para instalarlo."
+"pestaña Actualizaciones del diálogo de Preferencias para instalarlo."
 
 #: lutris/util/wine/dll_manager.py:113
 msgid "Manual"
