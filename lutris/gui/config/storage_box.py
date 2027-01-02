@@ -11,7 +11,7 @@ from lutris.gui.widgets.common import FileChooserEntry, Label
 from lutris.runners.runner import Runner
 from lutris.util.jobs import AsyncCall
 from lutris.util.retroarch.firmware import scan_firmware_directory
-from lutris.util.strings import human_size
+from lutris.util.strings import gtk_safe, human_size
 
 
 class StorageBox(BaseConfigBox):
@@ -174,12 +174,12 @@ class StorageBox(BaseConfigBox):
     def update_pga_cache_path_warning(self):
         cache_path = get_custom_cache_path()
         if cache_path:
-            valid, markup = validate_custom_cache_path(cache_path)
+            valid, message = validate_custom_cache_path(cache_path)
         else:
-            valid, markup = True, None
+            valid, message = True, None
 
         error_box = self.error_boxes["pga_cache_path"]
-        error_box.show_markup(markup if markup and not valid else None)
+        error_box.show_markup(gtk_safe(message) if message and not valid else None)
 
 
 class StoragePathMessageBox(WidgetWarningMessageBox):

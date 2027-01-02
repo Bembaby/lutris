@@ -16,6 +16,7 @@ from lutris.gui.widgets.common import KeyValueDropDown
 from lutris.gui.widgets.stock_icon_image import StockIconImage
 from lutris.search import FLAG_TEXTS, GameSearch
 from lutris.search_predicate import AndPredicate, SearchPredicate, format_flag
+from lutris.util.strings import gtk_safe
 
 DEFAULT_NEW_SEARCH_NAME = _("New Saved Search")
 
@@ -337,7 +338,7 @@ class EditSavedSearchDialog(SavableModelessDialog):
     def on_delete_clicked(self, _button):
         dlg = QuestionDialog(
             {
-                "title": _("Do you want to delete the saved search '%s'?") % self.original_search.name,
+                "title": _("Do you want to delete the saved search '%s'?") % gtk_safe(self.original_search.name),
                 "question": _(
                     "This will permanently destroy the saved search, but the games themselves will not be deleted."
                 ),

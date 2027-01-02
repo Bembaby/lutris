@@ -24,7 +24,7 @@ from lutris.util.gog import apply_gog_config, find_gog_config_dir, find_installe
 from lutris.util.gogdl import clear_stale_manifest, get_setup_commands, run_gogdl
 from lutris.util.jobs import schedule_repeating_at_idle
 from lutris.util.log import logger
-from lutris.util.strings import split_arguments
+from lutris.util.strings import gtk_safe, is_valid_pango_markup, split_arguments
 from lutris.util.wine.wine import detect_arch, get_default_wine_version, get_wine_path_for_version
 
 
@@ -267,14 +267,13 @@ class CommandsMixin:
                 "use Browse if the disc is mounted on a non standard location."
             ),
         )
-        message += (
-            _(
-                "\n\nLutris is looking for a mounted disk drive or image \n"
-                "containing the following file or folder:\n"
-                "<i>%s</i>"
-            )
-            % requires
-        )
+        if not is_valid_pango_markup(message):
+            message = gtk_safe(message)
+        message += _(
+            "\n\nLutris is looking for a mounted disk drive or image \n"
+            "containing the following file or folder:\n"
+            "<i>%s</i>"
+        ) % gtk_safe(requires)
         self.interpreter_ui_delegate.begin_disc_prompt(message, requires, self.installer, self._find_matching_disc)
         return "STOP"
 

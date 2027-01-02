@@ -376,7 +376,7 @@ class SingleGameActions(GameActions):
         elif path_exists(path):
             open_uri("file://%s" % path)
         else:
-            dialogs.NoticeDialog(_("Can't open %s \nThe folder doesn't exist.") % path)
+            dialogs.NoticeDialog(_("Can't open %s \nThe folder doesn't exist.") % gtk_safe(path))
 
     def on_install_dlc_clicked(self, _widget: Gtk.Widget) -> None:
         self.game.install_dlc(install_ui_delegate=self.window)

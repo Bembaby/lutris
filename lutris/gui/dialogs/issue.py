@@ -9,6 +9,7 @@ from gi.repository import GLib, Gtk
 from lutris.gui.dialogs import NoticeDialog
 from lutris.gui.widgets.window import BaseApplicationWindow
 from lutris.util.linux import gather_system_info
+from lutris.util.strings import gtk_safe
 
 
 class IssueReportWindow(BaseApplicationWindow):
@@ -78,7 +79,7 @@ class IssueReportWindow(BaseApplicationWindow):
             issue_info = self.get_issue_info()
             with open(issue_path, "w", encoding="utf-8") as issue_file:
                 json.dump(issue_info, issue_file, indent=2)
-            NoticeDialog(_("Issue saved in %s") % issue_path, parent=self)
+            NoticeDialog(_("Issue saved in %s") % gtk_safe(issue_path), parent=self)
             self.destroy()
 
         save_dialog.select_folder(self, None, on_folder_selected)

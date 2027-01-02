@@ -8,7 +8,7 @@ from lutris.database import games as games_db
 from lutris.game import GAME_UPDATED, Game
 from lutris.gui.dialogs import QuestionDialog, SavableModelessDialog
 from lutris.gui.widgets.utils import get_widget_children
-from lutris.util.strings import get_natural_sort_key
+from lutris.util.strings import get_natural_sort_key, gtk_safe
 
 
 class EditCategoryGamesDialog(SavableModelessDialog):
@@ -81,7 +81,7 @@ class EditCategoryGamesDialog(SavableModelessDialog):
     def on_delete_clicked(self, _button):
         dlg = QuestionDialog(
             {
-                "title": _("Do you want to delete the category '%s'?") % self.category.name,
+                "title": _("Do you want to delete the category '%s'?") % gtk_safe(self.category.name),
                 "question": _(
                     "This will permanently destroy the category, but the games themselves will not be deleted."
                 ),
@@ -136,11 +136,12 @@ class EditCategoryGamesDialog(SavableModelessDialog):
             if new_name in (c.name for c in categories_db.get_categories()):
                 dlg = QuestionDialog(
                     {
-                        "title": _("Merge the category '%s' into '%s'?") % (old_name, new_category.name),
+                        "title": _("Merge the category '%s' into '%s'?")
+                        % (gtk_safe(old_name), gtk_safe(new_category.name)),
                         "question": _(
                             "If you rename this category, it will be combined with '%s'. Do you want to merge them?"
                         )
-                        % new_category.name,
+                        % gtk_safe(new_category.name),
                         "parent": self,
                     }
                 )

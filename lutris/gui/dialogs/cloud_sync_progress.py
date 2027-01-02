@@ -93,12 +93,12 @@ class CloudSyncProgressAdapter:
         with self._lock:
             if self._finished:
                 if self._error:
-                    return ProgressInfo.ended(_("Cloud sync failed: %s") % self._error)
+                    return ProgressInfo.ended(_("Cloud sync failed: %s") % gtk_safe(self._error))
                 return ProgressInfo.ended(self._label)
 
             if self._total > 0:
                 fraction = (self._current + 1) / self._total
-                label = "%s (%s)" % (self._label, self._filename)
+                label = "%s (%s)" % (self._label, gtk_safe(self._filename))
             else:
                 fraction = 0.0
                 label = self._label
