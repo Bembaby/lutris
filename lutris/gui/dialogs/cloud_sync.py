@@ -9,6 +9,7 @@ from gettext import gettext as _
 from gi.repository import Gtk
 
 from lutris.gui.dialogs import ModalDialog
+from lutris.util.strings import gtk_safe
 
 
 class CloudSyncConflictDialog(ModalDialog):
@@ -38,7 +39,7 @@ class CloudSyncConflictDialog(ModalDialog):
 
         # Header
         header = Gtk.Label()
-        header.set_markup(_("<b>Cloud save conflict for <i>%s</i></b>") % game_name)
+        header.set_markup(_("<b>Cloud save conflict for <i>%s</i></b>") % gtk_safe(game_name))
         header.set_wrap(True)
         header.set_margin_top(6)
         header.set_margin_bottom(6)
@@ -52,7 +53,7 @@ class CloudSyncConflictDialog(ModalDialog):
                 "since the last sync.\n\n"
                 "Choose which version to keep:"
             )
-            % location_name
+            % gtk_safe(location_name)
         )
         desc.set_wrap(True)
         desc.set_margin_top(12)
